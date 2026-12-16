@@ -1,0 +1,36 @@
+{
+  "$id": "https://different.ai/openwork-contracts/runtime-startup-progress.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "phase": {
+      "anyOf": [
+        {
+          "enum": [
+            "verifying_files",
+            "provisioning_accounts",
+            "setting_permissions",
+            "unpacking",
+            "preparing_runtime",
+            "starting_services",
+            "waiting_for_services"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "const": 1,
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "phase"
+  ],
+  "title": "RuntimeStartupProgress",
+  "type": "object"
+}
