@@ -1,0 +1,105 @@
+{
+  "$id": "https://different.ai/openwork-contracts/session-files-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "boolean"
+          },
+          "folder": {
+            "additionalProperties": false,
+            "properties": {
+              "changedCount": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "fileCount": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "readCount": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "fileCount",
+              "readCount",
+              "changedCount"
+            ],
+            "type": "object"
+          },
+          "kind": {
+            "enum": [
+              "file",
+              "folder"
+            ],
+            "type": "string"
+          },
+          "lastUsedAt": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "generated",
+              "attached",
+              "workspace"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "protected": {
+            "type": "boolean"
+          },
+          "read": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "name",
+          "kind",
+          "origin",
+          "changed",
+          "read",
+          "protected",
+          "lastUsedAt"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "sessionId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "total": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sessionId",
+    "items",
+    "total"
+  ],
+  "title": "SessionFilesResponse",
+  "type": "object"
+}
